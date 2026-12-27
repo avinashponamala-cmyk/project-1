@@ -285,6 +285,12 @@
   <!-- ==================== PHASE 3: ZERO-DATA DASHBOARD WORKSPACE ==================== -->
   <section id="app-screen" class="screen dashboard-shell" aria-label="Smart Student Timetable Dashboard">
     <!-- Navy Blue Sidebar -->
+     <button class="mobile-menu-toggle"
+        id="mobileMenuToggle"
+        type="button"
+        aria-label="Open menu">
+    ☰
+</button>
     <aside class="dash-sidebar" aria-label="Dashboard Navigation">
       <div class="sidebar-top">
         <div class="sidebar-brand">
@@ -1487,5 +1493,27 @@
   </div>
 
   <script type="module" src="app.js"></script>
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const menuButton = document.getElementById("mobileMenuToggle");
+  const sidebar = document.querySelector(".dash-sidebar");
+
+  if (!menuButton || !sidebar) return;
+
+  menuButton.addEventListener("click", function () {
+    sidebar.classList.toggle("mobile-open");
+
+    const isOpen = sidebar.classList.contains("mobile-open");
+
+    menuButton.setAttribute("aria-expanded", isOpen);
+    menuButton.setAttribute(
+      "aria-label",
+      isOpen ? "Close menu" : "Open menu"
+    );
+  });
+
+});
+</script>
 </body>
 </html>
