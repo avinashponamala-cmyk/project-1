@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMART STUDY TIME TABLE PLANNER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient warm light-orange backdrop -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ==================== PHASE 1: OPENING / SPLASH SCREEN ==================== -->
+  <section id="splash-screen" class="screen screen-active" aria-label="Welcome Screen">
+    <header class="splash-topbar">
+      <div class="mini-project-pill">
+        <span class="dot-live"></span>
+        <span>Mini Project • Academic Edition</span>
+      </div>
+      <button id="replay-intro-btn" class="ghost-chip-btn" type="button" title="Replay logo animation">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        <span>Replay Intro</span>
+      </button>
+    </header>
+
+    <main class="splash-center">
+      <!-- Animated Logo Emblem -->
+      <div id="brand-logo" class="logo-stage" aria-hidden="true">
+        <div class="logo-ring"></div>
+        <div class="logo-emblem">
+          <svg viewBox="0 0 96 96" class="logo-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="warmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FF9F43" />
+                <stop offset="100%" stop-color="#EA580C" />
+              </linearGradient>
+              <linearGradient id="pageGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFFDF9" />
+                <stop offset="100%" stop-color="#FFE8D1" />
+              </linearGradient>
+            </defs>
+            <!-- Rounded badge -->
+            <rect x="8" y="8" width="80" height="80" rx="24" fill="url(#warmGrad)" />
+            <!-- Open Study Book -->
+            <path d="M24 34 C33 30, 42 31, 48 36 C54 31, 63 30, 72 34 L72 64 C63 60, 54 61, 48 66 C42 61, 33 60, 24 64 Z" fill="url(#pageGrad)" />
+            <line x1="48" y1="36" x2="48" y2="66" stroke="#FDBA74" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Timetable lines inside book -->
+            <line x1="30" y1="43" x2="42" y2="43" stroke="#FB923C" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="30" y1="50" x2="40" y2="50" stroke="#FDBA74" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="54" y1="43" x2="66" y2="43" stroke="#FB923C" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="54" y1="50" x2="64" y2="50" stroke="#FDBA74" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Smart Clock / Spark badge -->
+            <circle cx="69" cy="27" r="11" fill="#FFF7ED" stroke="#EA580C" stroke-width="2.5" />
+            <path d="M69 22 V27 L72.5 29" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Jumping Letters Title Container -->
+      <div class="title-showcase">
+        <p class="eyebrow-tag">Intelligent Weekly Focus &amp; Schedule Builder</p>
+        <h1 id="jumping-title" class="jumping-title" aria-label="SMART STUDY TIME TABLE PLANNER"></h1>
+        <p class="splash-subtitle">
+          Organize subjects, balance smart breaks, and stay protected with your personalized study schedule.
+        </p>
+      </div>
+
+      <!-- Middle Phase CTA -->
+      <div id="get-start-phase" class="cta-phase">
+        <button id="get-start-btn" class="get-start-btn" type="button">
+          <span class="btn-shine"></span>
+          <span class="btn-label">GET START</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14" />
+            <path d="m13 5 7 7-7 7" />
+          </svg>
+        </button>
+        <div class="trust-row">
+          <span class="trust-badge">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            Protected Sign-In
+          </span>
+          <span class="trust-sep">•</span>
+          <span>Auto Smart Slots</span>
+          <span class="trust-sep">•</span>
+          <span>Pomodoro Ready</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="splash-footer">
+      <span>Smart Study Time Table Planner • Warm Adaptive Workspace</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PHASE 2: PROTECTIVE GOOGLE LOGIN SCREEN ==================== -->
+  <section id="auth-screen" class="screen" aria-label="Protected Sign In">
+    <div class="auth-shell">
+      <button id="back-to-splash-btn" class="back-link-btn" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+        <span>Back to Welcome</span>
+      </button>
+
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="auth-shield-icon">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <rect x="9" y="10" width="6" height="5" rx="1" />
+              <path d="M10 10V8.5a2 2 0 1 1 4 0V10" />
+            </svg>
+          </div>
+          <span class="protective-pill">Protected Access • OAuth 2.0 Guard</span>
+          <h2>Sign in to Your Study Planner</h2>
+          <p>
+            Continue securely with your Google account to save your personal timetable, focus progress, and session history.
+          </p>
+        </div>
+
+        <!-- Logout status alert if user just logged out -->
+        <div id="logout-banner" class="logout-banner hidden" role="status">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span>You have been safely logged out. Your session lock is active.</span>
+        </div>
+
+        <!-- Firebase Auth error / verification / info banner -->
+        <div id="auth-alert" class="auth-alert hidden" role="alert">
+          <div id="auth-alert-text"></div>
+          <button id="resend-verify-btn" class="resend-verify-btn hidden" type="button">
+            Resend Verification Email
+          </button>
+        </div>
+
+        <!-- Continue with Google primary CTA -->
+        <button id="google-continue-btn" class="google-btn" type="button">
+          <span class="google-g-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+          </span>
+          <span class="google-btn-text">Continue with Google</span>
+          <span class="protected-tag">Firebase</span>
+        </button>
+
+        <div class="auth-divider">
+          <span>or continue with email &amp; password</span>
+        </div>
+
+        <div class="auth-mode-tabs" role="tablist" aria-label="Authentication mode">
+          <button id="tab-signin" class="auth-tab active" type="button" role="tab" aria-selected="true">Sign In</button>
+          <button id="tab-register" class="auth-tab" type="button" role="tab" aria-selected="false">Create Account</button>
+        </div>
+
+        <form id="manual-login-form" class="manual-form" novalidate>
+          <div id="register-name-group" class="field-group hidden">
+            <label for="login-name">Student Name</label>
+            <input id="login-name" type="text" placeholder="e.g. Aarav Sharma" autocomplete="name" />
+          </div>
+          <div class="field-group">
+            <label for="login-email">Email Address</label>
+            <input id="login-email" type="email" placeholder="student@gmail.com" autocomplete="email" required />
+          </div>
+          <div class="field-group">
+            <div class="label-row">
+              <label for="login-password">Password</label>
+              <button id="forgot-password-btn" class="text-link-btn" type="button">Forgot Password?</button>
+            </div>
+            <input id="login-password" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+          </div>
+          <div id="stay-signed-group" class="security-options">
+            <label class="checkbox-label">
+              <input id="stay-signed-in" type="checkbox" checked />
+              <span>Keep session protected on this device</span>
+            </label>
+          </div>
+          <button id="auth-submit-btn" class="warm-submit-btn" type="submit">
+            <span>Sign In Securely</span>
+          </button>
+        </form>
+
+        <div class="auth-protection-footer">
+          <div class="protection-item">
+            <strong>Firebase Auth Guard:</strong> Real account verification &amp; protected routes
+          </div>
+          <div class="protection-item">
+            <strong>Email Verification:</strong> Required before email/password dashboard access
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FORGOT PASSWORD MODAL ==================== -->
+  <div id="reset-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="google-picker-card">
+      <div class="picker-top">
+        <div class="picker-brand">
+          <span>Reset Password</span>
+        </div>
+        <button id="close-reset-modal" class="icon-close-btn" type="button" aria-label="Close password reset">✕</button>
+      </div>
+      <h3 id="reset-modal-title">Forgot your password?</h3>
+      <p class="picker-sub">Enter your registered email address and Firebase will send you a password reset link.</p>
+      <div id="reset-alert" class="auth-alert hidden" role="alert"></div>
+      <form id="reset-password-form" class="manual-form" novalidate>
+        <div class="field-group">
+          <label for="reset-email-input">Registered Email Address</label>
+          <input id="reset-email-input" type="email" placeholder="student@gmail.com" required />
+        </div>
+        <button id="reset-submit-btn" class="warm-submit-btn compact" type="submit">Send Password Reset Link</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== INCORRECT LOGIN SCREEN (FULL-SCREEN BLACK) ==================== -->
+  <section id="error-screen" class="screen error-screen" aria-label="Incorrect Login">
+    <div class="error-screen-inner">
+      <div class="red-cross-circle" aria-hidden="true">
+        <svg viewBox="0 0 80 80" width="84" height="84" fill="none">
+          <circle cx="40" cy="40" r="36" stroke="#EF4444" stroke-width="5" />
+          <path d="M26 26 L54 54 M54 26 L26 54" stroke="#EF4444" stroke-width="6" stroke-linecap="round" />
+        </svg>
+      </div>
+      <h2 class="error-headline">INCORRECT EMAIL OR PASSWORD</h2>
+      <p class="error-subtext">
+        The email address or password you entered does not match any registered account.
+      </p>
+      <button id="try-again-btn" class="try-again-btn" type="button">TRY AGAIN</button>
+    </div>
+  </section>
+
+  <!-- ==================== SUCCESSFUL LOGIN SCREEN (FULL-SCREEN WHITE) ==================== -->
+  <section id="welcome-success-screen" class="screen welcome-white-screen" aria-label="Login Successful">
+    <div class="welcome-white-inner">
+      <div class="welcome-check-badge" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="48" height="48" fill="none">
+          <circle cx="24" cy="24" r="22" fill="#EEF2FF" stroke="#6D5DFB" stroke-width="2.5" />
+          <path d="M15 24.5 L21.5 31 L33.5 18" stroke="#6D5DFB" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <h2 class="hello-welcome-title">
+        Welcome, <span id="welcome-student-name">Student</span>
+      </h2>
+      <p class="welcome-subtitle">Your Smart Student Timetable Planner workspace is ready.</p>
+      <div class="welcome-white-actions">
+        <button id="open-planner-btn" class="purple-cta-btn" type="button">
+          Let's Get Started on Our Journey
+        </button>
+        <button id="welcome-logout-btn" class="welcome-logout-btn" type="button">
+          Logout
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PHASE 3: ZERO-DATA DASHBOARD WORKSPACE ==================== -->
+  <section id="app-screen" class="screen dashboard-shell" aria-label="Smart Student Timetable Dashboard">
+    <!-- Navy Blue Sidebar -->
+    <aside class="dash-sidebar" aria-label="Dashboard Navigation">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <div class="sidebar-logo-box" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="32" height="32">
+              <rect width="36" height="36" rx="10" fill="#6D5DFB" />
+              <path d="M9 12 C13 10, 16 11, 18 13 C20 11, 23 10, 27 12 L27 25 C23 23, 20 24, 18 26 C16 24, 13 23, 9 25 Z" fill="#FFFFFF" />
+            </svg>
+          </div>
+          <div>
+            <strong class="sidebar-brand-title">StudyPlanner</strong>
+            <span class="sidebar-brand-sub">Student Portal</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Workspace Views">
+          <button class="sidebar-nav-item active" type="button" data-view="dashboard">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+            <span>Dashboard</span>
+          </button>
+          <button class="sidebar-nav-item" type="button" data-view="academic">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9l9-5 9 5-9 5-9-5z" />
+              <path d="M21 10v6" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+            <span>Academic Calendar</span>
+          </button>
+          <button class="sidebar-nav-item" type="button" data-view="personal">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span>Personal Timetable</span>
+          </button>
+          <button class="sidebar-nav-item" type="button" data-view="ai-timetable">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3l2.2 4.8L19 10l-4.8 2.2L12 17l-2.2-4.8L5 10l4.8-2.2z" />
+              <path d="M5 3v4M3 5h4M19 17v4M17 19h4" />
+            </svg>
+            <span>AI Weekly Timetable</span>
+          </button>
+          <button class="sidebar-nav-item" type="button" data-view="subjects">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            <span>Subjects</span>
+          </button>
+          <button class="sidebar-nav-item" type="button" data-view="goals">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="5" />
+              <circle cx="12" cy="12" r="1.5" />
+            </svg>
+            <span>Study Goals</span>
+          </button>
+          <button class="sidebar-nav-item" type="button" data-view="reminders">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            <span>Task Reminders</span>
+          </button>
+          <button class="sidebar-nav-item" type="button" data-view="progress">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="20" x2="18" y2="10" />
+              <line x1="12" y1="20" x2="12" y2="4" />
+              <line x1="6" y1="20" x2="6" y2="14" />
+            </svg>
+            <span>Study Progress</span>
+          </button>
+          <button class="sidebar-nav-item" type="button" data-view="profile">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span>Student Profile</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <button id="sidebar-profile-trigger" class="sidebar-user-card sidebar-user-btn" type="button" title="Open Student Profile">
+          <span id="user-avatar" class="sidebar-avatar">
+            <span id="user-avatar-initials">ST</span>
+            <img id="user-avatar-img" class="avatar-photo hidden" alt="Profile photo" />
+          </span>
+          <div class="sidebar-user-meta">
+            <strong id="user-display-name">Student</strong>
+            <span id="user-display-email">student@gmail.com</span>
+          </div>
+        </button>
+        <button id="logout-btn" class="sidebar-logout-btn" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Pastel Main Dashboard Area -->
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div>
+          <h1 id="dash-view-heading" class="dash-page-title">Student Dashboard</h1>
+          <p id="dash-date-label" class="dash-date-sub">Welcome to your Smart Student Timetable Planner</p>
+        </div>
+        <div class="dash-topbar-actions">
+          <span class="dash-status-pill" title="Cloud Firestore Sync Status">
+            <span id="firestore-sync-dot" class="dash-dot"></span>
+            <span id="auth-method-label">Active Session</span>
+          </span>
+          <button id="dash-add-btn" class="purple-cta-btn compact" type="button">+ Plan Study</button>
+          <button id="top-profile-btn" class="top-profile-btn" type="button" title="Set profile photo (Camera or Gallery)" aria-label="Change profile photo">
+            <span class="top-profile-ring">
+              <span id="top-avatar-initials" class="top-avatar-initials">ST</span>
+              <img id="top-avatar-img" class="avatar-photo hidden" alt="Your profile photo" />
+            </span>
+            <span class="top-cam-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Firestore Diagnostic Banner (shown only if Firestore is not enabled or rules deny access) -->
+      <div id="firestore-alert-banner" class="firestore-alert-banner hidden" role="alert">
+        <div>
+          <strong>Firestore Setup Notice:</strong>
+          <span id="firestore-alert-text"></span>
+        </div>
+      </div>
+
+      <!-- Automatic Task Reminder Live Banner -->
+      <div id="reminder-live-banner" class="reminder-live-banner hidden" role="status">
+        <div class="reminder-live-info">
+          <span class="reminder-bell-badge" aria-hidden="true">🔔</span>
+          <div>
+            <strong id="reminder-live-title">Study Reminder</strong>
+            <p id="reminder-live-desc">Time for your scheduled session.</p>
+          </div>
+        </div>
+        <div class="reminder-live-actions">
+          <button id="reminder-snooze-btn" class="mini-outline-btn" type="button">Snooze 10m</button>
+          <button id="reminder-dismiss-btn" class="purple-cta-btn compact" type="button">Dismiss</button>
+        </div>
+      </div>
+
+      <!-- ==================== VIEW 1: OVERVIEW DASHBOARD ==================== -->
+      <main id="view-dashboard" class="dash-content dash-view">
+        <!-- Hero Rounded Card -->
+        <section class="dash-hero-card" aria-label="Student Welcome Overview">
+          <div class="dash-hero-text">
+            <span class="hero-kicker">Fresh Academic Journey</span>
+            <h2>Ready to organize your study journey, <span id="hero-student-name">Student</span>!</h2>
+            <p id="hero-status-text">
+              All your counters start fresh at zero. Begin adding your subjects and daily schedule whenever you are ready.
+            </p>
+            <div class="hero-meta-chips">
+              <span class="hero-chip">Provider: <strong id="detail-provider">Firebase Auth</strong></span>
+              <span class="hero-chip">Signed in: <strong id="detail-login-time">Just now</strong></span>
+              <span class="hero-chip">Daily Target: <strong id="hero-daily-target">4h</strong></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4 Zero-Data / Live Stat Cards -->
+        <section class="dash-stats-grid" aria-label="Study Statistics">
+          <article class="dash-stat-card pastel-lavender">
+            <div class="stat-icon-badge purple-badge">⏱</div>
+            <span class="dash-stat-label">Study Hours</span>
+            <strong id="stat-study-hours" class="dash-stat-value">0 Hours</strong>
+            <span class="dash-stat-note">Total completed study time</span>
+          </article>
+
+          <article class="dash-stat-card pastel-mint">
+            <div class="stat-icon-badge mint-badge">📈</div>
+            <span class="dash-stat-label">Overall Progress</span>
+            <strong id="stat-overall-progress" class="dash-stat-value">0%</strong>
+            <span class="dash-stat-note">Sessions &amp; goals completed</span>
+          </article>
+
+          <article class="dash-stat-card pastel-peach">
+            <div class="stat-icon-badge peach-badge">🎯</div>
+            <span class="dash-stat-label">Daily Target Completed</span>
+            <strong id="stat-daily-target" class="dash-stat-value">0 Hours</strong>
+            <span class="dash-stat-note">Today's completed study</span>
+          </article>
+
+          <article class="dash-stat-card pastel-sky">
+            <div class="stat-icon-badge sky-badge">🔥</div>
+            <span class="dash-stat-label">Study Streak</span>
+            <strong id="stat-study-streak" class="dash-stat-value">0 Days</strong>
+            <span class="dash-stat-note">Consecutive study days</span>
+          </article>
+        </section>
+
+        <!-- Lower Two-Column Cards: Today's Timetable & Study Progress -->
+        <section class="dash-lower-grid">
+          <article class="dash-panel-card" aria-label="Today's Timetable">
+            <div class="dash-panel-head">
+              <div>
+                <h3>Today's Timetable</h3>
+                <p id="dash-today-sub" class="dash-panel-sub">Your scheduled sessions for today</p>
+              </div>
+              <span id="dash-today-pill" class="zero-pill">0 Sessions</span>
+            </div>
+            <div class="dash-mini-metrics">
+              <span class="mini-metric-chip">Total: <strong id="dash-today-total">0</strong></span>
+              <span class="mini-metric-chip ok">Completed: <strong id="dash-today-completed">0</strong></span>
+              <span class="mini-metric-chip warn">Pending: <strong id="dash-today-pending">0</strong></span>
+              <span class="mini-metric-chip danger">Missed: <strong id="dash-missed-tasks">0</strong></span>
+            </div>
+            <div id="todays-timetable-empty" class="empty-state-box">
+              <div class="empty-illustration" aria-hidden="true">📅</div>
+              <h4>Today's timetable is empty</h4>
+              <p>No subjects or study blocks have been scheduled yet.</p>
+            </div>
+            <div id="todays-timetable-list" class="today-slot-list hidden"></div>
+          </article>
+
+          <article class="dash-panel-card" aria-label="Study Progress">
+            <div class="dash-panel-head">
+              <div>
+                <h3>Study Progress</h3>
+                <p class="dash-panel-sub">Overall completion across subjects &amp; goals</p>
+              </div>
+              <span id="dash-progress-pill" class="zero-pill">0%</span>
+            </div>
+            <div class="progress-zero-box">
+              <div class="progress-ring-zero" aria-hidden="true">
+                <svg viewBox="0 0 120 120" width="118" height="118">
+                  <circle cx="60" cy="60" r="48" fill="none" stroke="#E9E7FD" stroke-width="11" />
+                  <circle id="dash-ring-circle" cx="60" cy="60" r="48" fill="none" stroke="#6D5DFB" stroke-width="11" stroke-dasharray="301.6" stroke-dashoffset="301.6" stroke-linecap="round" transform="rotate(-90 60 60)" />
+                </svg>
+                <span id="dash-ring-label" class="progress-ring-label">0%</span>
+              </div>
+              <div class="progress-zero-text">
+                <h4 id="dash-progress-title">0% Study Progress</h4>
+                <p id="dash-progress-desc">No completed topics or study activity recorded yet.</p>
+                <div class="zero-bar-track">
+                  <div id="dash-progress-bar" class="zero-bar-fill" style="width: 0%;"></div>
+                </div>
+                <div class="dash-goal-mini-row">
+                  <span>Daily Goal Progress: <strong id="dash-daily-goal-pct">0%</strong></span>
+                  <span>Quiz Avg: <strong id="dash-quiz-avg">0%</strong> (<span id="dash-quiz-count">0</span>)</span>
+                </div>
+                <div class="zero-bar-track">
+                  <div id="dash-daily-goal-bar" class="zero-bar-fill" style="width: 0%; background: #10B981;"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Dashboard Integration Row: Subject-Wise Progress, Upcoming Exams & Quiz Insights -->
+        <section class="dash-three-grid" aria-label="Subject Progress, Upcoming Exams and Quiz Summary">
+          <article class="dash-panel-card">
+            <div class="dash-panel-head">
+              <div>
+                <h3>Subject-Wise Progress</h3>
+                <p class="dash-panel-sub">Completed vs weekly target hours</p>
+              </div>
+            </div>
+            <div id="dash-subject-progress-list" class="analytics-subject-bars"></div>
+          </article>
+
+          <article class="dash-panel-card">
+            <div class="dash-panel-head">
+              <div>
+                <h3>Upcoming Exam Dates</h3>
+                <p class="dash-panel-sub">Prioritized automatically by AI planner</p>
+              </div>
+            </div>
+            <div id="dash-upcoming-exams" class="subjects-list"></div>
+          </article>
+
+          <article class="dash-panel-card">
+            <div class="dash-panel-head">
+              <div>
+                <h3>Quiz &amp; Weak Topics</h3>
+                <p class="dash-panel-sub">Topics below 70% need revision</p>
+              </div>
+            </div>
+            <div id="dash-weak-topics" class="subjects-list"></div>
+          </article>
+        </section>
+      </main>
+
+      <!-- ==================== VIEW 2A: ACADEMIC CALENDAR ==================== -->
+      <section id="view-academic" class="dash-content dash-view hidden" aria-label="Academic Calendar">
+        <div class="module-split-grid">
+          <article class="dash-panel-card">
+            <div class="dash-panel-head">
+              <div>
+                <h3 id="academic-form-title">Add Academic Entry</h3>
+                <p class="dash-panel-sub">College periods, labs, holidays, and academic events (auto-blocked by AI)</p>
+              </div>
+            </div>
+
+            <form id="academic-form" class="dash-form">
+              <input id="academic-edit-id" type="hidden" />
+              <div class="field-group">
+                <label for="academic-title-input">Event / Class Title</label>
+                <input id="academic-title-input" type="text" placeholder="e.g. DBMS Lecture / Mid-Sem Exam / Holiday" required />
+              </div>
+
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="academic-type-select">Type</label>
+                  <select id="academic-type-select">
+                    <option value="College Period">College Period</option>
+                    <option value="Lab">Lab</option>
+                    <option value="Holiday">Holiday</option>
+                    <option value="Academic Event">Academic Event</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="academic-schedule-mode">Schedule Type</label>
+                  <select id="academic-schedule-mode">
+                    <option value="recurring" selected>Weekly Recurring</option>
+                    <option value="date">Specific Date</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="academic-day-group" class="field-group">
+                <label for="academic-day-select">Weekday</label>
+                <select id="academic-day-select">
+                  <option value="Monday">Monday</option>
+                  <option value="Tuesday">Tuesday</option>
+                  <option value="Wednesday">Wednesday</option>
+                  <option value="Thursday">Thursday</option>
+                  <option value="Friday">Friday</option>
+                  <option value="Saturday">Saturday</option>
+                  <option value="Sunday">Sunday</option>
+                </select>
+              </div>
+
+              <div id="academic-date-group" class="field-group hidden">
+                <label for="academic-date-input">Event / Holiday Date</label>
+                <input id="academic-date-input" type="date" />
+              </div>
+
+              <div class="security-options">
+                <label class="checkbox-label">
+                  <input id="academic-allday-checkbox" type="checkbox" />
+                  <span>Full-day holiday / all-day academic event</span>
+                </label>
+              </div>
+
+              <div id="academic-time-row" class="two-col">
+                <div class="field-group">
+                  <label for="academic-start-time">Start Time</label>
+                  <input id="academic-start-time" type="time" value="09:00" />
+                </div>
+                <div class="field-group">
+                  <label for="academic-end-time">End Time</label>
+                  <input id="academic-end-time" type="time" value="10:00" />
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="academic-location-input">Room / Venue (optional)</label>
+                  <input id="academic-location-input" type="text" placeholder="e.g. Room 302 / Lab B" />
+                </div>
+                <div class="field-group">
+                  <label for="academic-notes-input">Notes (optional)</label>
+                  <input id="academic-notes-input" type="text" placeholder="e.g. Bring lab manual" />
+                </div>
+              </div>
+
+              <div class="form-btn-row">
+                <button id="academic-submit-btn" class="purple-cta-btn" type="submit">+ Save Academic Entry</button>
+                <button id="academic-cancel-edit-btn" class="mini-outline-btn hidden" type="button">Cancel Edit</button>
+              </div>
+            </form>
+          </article>
+
+          <article class="dash-panel-card">
+            <div class="dash-panel-head timetable-bar">
+              <div>
+                <h3>College Schedule &amp; Holidays</h3>
+                <p class="dash-panel-sub">Stored in Cloud Firestore and checked before AI study scheduling</p>
+              </div>
+              <div class="timetable-controls">
+                <select id="academic-filter-type" aria-label="Filter academic entries">
+                  <option value="All">All Types</option>
+                  <option value="College Period">College Periods</option>
+                  <option value="Lab">Labs</option>
+                  <option value="Holiday">Holidays</option>
+                  <option value="Academic Event">Academic Events</option>
+                </select>
+                <span id="academic-count-pill" class="zero-pill">0 Entries</span>
+              </div>
+            </div>
+            <div id="academic-list" class="subjects-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2B: PERSONAL TIMETABLE ==================== -->
+      <section id="view-personal" class="dash-content dash-view hidden" aria-label="Personal Timetable">
+        <div class="module-split-grid">
+          <article class="dash-panel-card">
+            <div class="dash-panel-head">
+              <div>
+                <h3 id="personal-form-title">Add Personal Activity</h3>
+                <p class="dash-panel-sub">Appointments, self-study, gym, rest &amp; commitments with custom dates</p>
+              </div>
+            </div>
+
+            <form id="personal-form" class="dash-form">
+              <input id="personal-edit-id" type="hidden" />
+              <div class="field-group">
+                <label for="personal-title-input">Activity Title</label>
+                <input id="personal-title-input" type="text" placeholder="e.g. Gym Workout / Dentist / Self-Study" required />
+              </div>
+
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="personal-category-select">Category</label>
+                  <select id="personal-category-select">
+                    <option value="Self-Study">Self-Study</option>
+                    <option value="Gym & Fitness">Gym &amp; Fitness</option>
+                    <option value="Appointment">Appointment</option>
+                    <option value="Rest & Sleep">Rest &amp; Sleep</option>
+                    <option value="Meal / Break">Meal / Break</option>
+                    <option value="Personal Commitment">Personal Commitment</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="personal-date-input">Custom Date</label>
+                  <input id="personal-date-input" type="date" required />
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="personal-start-time">Start Time</label>
+                  <input id="personal-start-time" type="time" value="17:00" required />
+                </div>
+                <div class="field-group">
+                  <label for="personal-end-time">End Time</label>
+                  <input id="personal-end-time" type="time" value="18:00" required />
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="personal-priority-select">Priority</label>
+                  <select id="personal-priority-select">
+                    <option value="High">High Priority</option>
+                    <option value="Medium" selected>Medium Priority</option>
+                    <option value="Low">Low Priority</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="personal-reminder-select">Reminder</label>
+                  <select id="personal-reminder-select">
+                    <option value="10" selected>10 min before</option>
+                    <option value="15">15 min before</option>
+                    <option value="30">30 min before</option>
+                    <option value="0">At start time</option>
+                    <option value="-1">No reminder</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="personal-desc-input">Description</label>
+                <input id="personal-desc-input" type="text" placeholder="e.g. Cardio + stretching or revision notes" />
+              </div>
+
+              <div class="form-btn-row">
+                <button id="personal-submit-btn" class="purple-cta-btn" type="submit">+ Save Activity</button>
+                <button id="personal-cancel-edit-btn" class="mini-outline-btn hidden" type="button">Cancel Edit</button>
+              </div>
+            </form>
+          </article>
+
+          <article class="dash-panel-card">
+            <div class="dash-panel-head timetable-bar">
+              <div>
+                <h3>Personal Timetable Schedule</h3>
+                <p class="dash-panel-sub">Switch between Daily, Weekly, and Calendar views</p>
+              </div>
+              <div class="timetable-controls">
+                <div class="view-switcher-pills" role="tablist" aria-label="Personal Timetable Views">
+                  <button id="personal-view-daily" class="view-pill-btn active" type="button" data-pview="daily">Daily</button>
+                  <button id="personal-view-weekly" class="view-pill-btn" type="button" data-pview="weekly">Weekly</button>
+                  <button id="personal-view-calendar" class="view-pill-btn" type="button" data-pview="calendar">Calendar</button>
+                </div>
+                <input id="personal-ref-date" type="date" aria-label="Selected date" />
+                <span id="personal-count-pill" class="zero-pill">0 Items</span>
+              </div>
+            </div>
+            <div id="personal-schedule-container" class="personal-schedule-container"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2C: AI WEEKLY STUDY TIMETABLE ==================== -->
+      <section id="view-ai-timetable" class="dash-content dash-view hidden" aria-label="AI Study Timetable Generator">
+        <!-- Interconnected Conflict & Constraints Banner -->
+        <article class="dash-panel-card ai-card">
+          <div class="dash-panel-head timetable-bar">
+            <div>
+              <h3>✨ Smart Study Timetable Generator</h3>
+              <p class="dash-panel-sub">
+                Choose Daily or Weekly mode, configure 1–9 subjects with priorities, custom availability, durations, and breaks.
+              </p>
+            </div>
+            <div class="ai-constraint-chips">
+              <span id="ai-constraint-academic" class="hero-chip">Academic: <strong>0 blocked</strong></span>
+              <span id="ai-constraint-personal" class="hero-chip">Personal: <strong>0 commitments</strong></span>
+              <span id="ai-constraint-subjects" class="hero-chip">Subjects: <strong>0 active</strong></span>
+            </div>
+          </div>
+
+          <!-- 1. Schedule Type Selection (Required before generating) -->
+          <div class="ai-step-block">
+            <div class="ai-step-label-row">
+              <span class="ai-step-label">1. Select Schedule Type <strong class="req-star">*</strong></span>
+              <span id="ai-schedule-type-hint" class="item-meta">Choose Daily Schedule or Weekly Schedule before generating</span>
+            </div>
+            <div id="ai-schedule-type-group" class="schedule-type-cards" role="radiogroup" aria-label="Schedule Type Selection">
+              <button id="ai-type-daily" class="schedule-type-btn" type="button" data-stype="daily" role="radio" aria-checked="false">
+                <span class="stype-icon" aria-hidden="true">📅</span>
+                <span class="stype-text">
+                  <strong>Daily Schedule</strong>
+                  <small>Generate a structured 1-day timetable for all chosen subjects</small>
+                </span>
+              </button>
+              <button id="ai-type-weekly" class="schedule-type-btn" type="button" data-stype="weekly" role="radio" aria-checked="false">
+                <span class="stype-icon" aria-hidden="true">🗓️</span>
+                <span class="stype-text">
+                  <strong>Weekly Schedule</strong>
+                  <small>Complete Monday–Sunday plan avoiding consecutive subject repeats</small>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Subject Selection (1 to 9 Dynamic Rows) -->
+          <div class="ai-step-block">
+            <div class="ai-subjects-toolbar">
+              <div class="field-group ai-subject-count-wrap">
+                <label for="ai-subject-count">2. Number of Subjects (1–9)</label>
+                <select id="ai-subject-count">
+                  <option value="1">1 Subject</option>
+                  <option value="2" selected>2 Subjects</option>
+                  <option value="3">3 Subjects</option>
+                  <option value="4">4 Subjects</option>
+                  <option value="5">5 Subjects</option>
+                  <option value="6">6 Subjects</option>
+                  <option value="7">7 Subjects</option>
+                  <option value="8">8 Subjects</option>
+                  <option value="9">9 Subjects</option>
+                </select>
+              </div>
+              <button id="ai-load-saved-subjects-btn" class="mini-outline-btn" type="button">Load from Subjects Tab</button>
+            </div>
+            <div id="ai-dynamic-subjects-list" class="dynamic-subjects-grid"></div>
+          </div>
+
+          <!-- 3. Study Availability & Date -->
+          <div class="ai-config-grid four-col">
+            <div id="ai-daily-date-group" class="field-group hidden">
+              <label for="ai-daily-date">Target Study Date</label>
+              <input id="ai-daily-date" type="date" />
+            </div>
+            <div id="ai-week-start-group" class="field-group">
+              <label for="ai-week-start">Target Week (Monday)</label>
+              <input id="ai-week-start" type="date" />
+            </div>
+            <div class="field-group">
+              <label for="ai-available-start">Study Start Time</label>
+              <input id="ai-available-start" type="time" value="08:00" />
+            </div>
+            <div class="field-group">
+              <label for="ai-available-end">Study End Time</label>
+              <input id="ai-available-end" type="time" value="21:00" />
+            </div>
+            <div class="field-group">
+              <label for="ai-include-meals">Conflict &amp; Protection Mode</label>
+              <select id="ai-include-meals">
+                <option value="availability-only" selected>Exact Availability Window (+ Academic/Personal)</option>
+                <option value="full">Also Protect Meals, Rest &amp; Holidays</option>
+                <option value="meals-only">Also Protect Meals &amp; Rest (Study on Holidays)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 4 & 5. Priority Durations + Break Settings -->
+          <div class="ai-config-grid five-col">
+            <div class="field-group">
+              <label for="ai-high-mins">High Priority (mins)</label>
+              <input id="ai-high-mins" type="number" min="1" max="360" step="1" value="10" />
+            </div>
+            <div class="field-group">
+              <label for="ai-medium-mins">Medium Priority (mins)</label>
+              <input id="ai-medium-mins" type="number" min="1" max="360" step="1" value="10" />
+            </div>
+            <div class="field-group">
+              <label for="ai-low-mins">Low Priority (mins)</label>
+              <input id="ai-low-mins" type="number" min="1" max="360" step="1" value="10" />
+            </div>
+            <div class="field-group">
+              <label for="ai-break-mins">Break Duration (mins)</label>
+              <input id="ai-break-mins" type="number" min="0" max="120" step="1" value="5" />
+            </div>
+            <div class="ai-btn-col">
+              <button id="generate-ai-plan-btn" class="purple-cta-btn" type="button">✨ Generate Timetable</button>
+            </div>
+          </div>
+
+          <p class="ai-realism-note">
+            Priority durations default to <strong>10 mins</strong> each (fully customizable). Breaks are automatically inserted between consecutive sessions and <strong>never counted as study time</strong>.
+          </p>
+
+          <div id="ai-fit-warning" class="ai-fit-warning hidden" role="alert"></div>
+
+          <!-- Editable AI Preview before Approval -->
+          <div id="ai-preview-container" class="ai-preview-container hidden">
+            <div class="ai-preview-header">
+              <div>
+                <strong id="ai-preview-summary">Draft Study Schedule</strong>
+                <p id="ai-preview-stats" class="dash-panel-sub">Review, adjust times or topics, and click Approve to save</p>
+              </div>
+              <div class="form-btn-row">
+                <button id="discard-ai-plan-btn" class="mini-outline-btn" type="button">Discard Draft</button>
+                <button id="save-ai-plan-btn" class="purple-cta-btn compact" type="button">Approve &amp; Save Timetable</button>
+              </div>
+            </div>
+            <div id="ai-preview-list" class="ai-preview-days-wrap"></div>
+          </div>
+        </article>
+
+        <!-- Approved AI Weekly/Daily Study Timetable Saved in Firestore -->
+        <article class="dash-panel-card">
+          <div class="dash-panel-head timetable-bar">
+            <div>
+              <h3>Approved Study Timetable</h3>
+              <p class="dash-panel-sub">Synced with Today's Timetable, Task Reminders, Quizzes, and Study Analytics (breaks excluded from study time)</p>
+            </div>
+            <div class="timetable-controls">
+              <select id="timetable-day-filter" aria-label="Filter approved AI timetable">
+                <option value="All">All Days</option>
+                <option value="Today">Today Only</option>
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+                <option value="Saturday">Saturday</option>
+                <option value="Sunday">Sunday</option>
+              </select>
+              <span id="ai-saved-count-pill" class="zero-pill">0 Sessions</span>
+            </div>
+          </div>
+          <div id="weekly-timetable-grid" class="weekly-timetable-grid"></div>
+        </article>
+      </section>
+
+      <!-- ==================== VIEW 3: SUBJECT MANAGEMENT ==================== -->
+      <section id="view-subjects" class="dash-content dash-view hidden" aria-label="Subject Management">
+        <div class="module-split-grid">
+          <article class="dash-panel-card">
+            <div class="dash-panel-head">
+              <div>
+                <h3 id="subject-form-title">Add New Subject</h3>
+                <p class="dash-panel-sub">Manage your courses, weekly targets, and exam dates</p>
+              </div>
+            </div>
+            <form id="subject-form" class="dash-form">
+              <input id="subject-edit-id" type="hidden" />
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="subject-name-input">Subject Name</label>
+                  <input id="subject-name-input" type="text" placeholder="e.g. Data Structures" required />
+                </div>
+                <div class="field-group">
+                  <label for="subject-code-input">Course Code (optional)</label>
+                  <input id="subject-code-input" type="text" placeholder="e.g. CS201" />
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="subject-priority-select">Priority</label>
+                  <select id="subject-priority-select">
+                    <option value="High">High Priority</option>
+                    <option value="Medium" selected>Medium Priority</option>
+                    <option value="Low">Low Priority</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="subject-hours-input">Weekly Target Hours</label>
+                  <input id="subject-hours-input" type="number" min="1" max="40" step="0.5" value="4" required />
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="subject-exam-input">Upcoming Exam Date</label>
+                  <input id="subject-exam-input" type="date" />
+                </div>
+                <div class="field-group">
+                  <label for="subject-color-input">Color Tag</label>
+                  <select id="subject-color-input">
+                    <option value="#6D5DFB">Indigo Purple</option>
+                    <option value="#F97316">Warm Orange</option>
+                    <option value="#10B981">Emerald Mint</option>
+                    <option value="#3B82F6">Sky Blue</option>
+                    <option value="#EC4899">Rose Pink</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="subject-notes-input">Syllabus / Focus Notes</label>
+                <input id="subject-notes-input" type="text" placeholder="e.g. Trees, Graphs, Dynamic Programming" />
+              </div>
+
+              <div class="form-btn-row">
+                <button id="subject-submit-btn" class="purple-cta-btn" type="submit">+ Save Subject</button>
+                <button id="subject-cancel-edit-btn" class="mini-outline-btn hidden" type="button">Cancel Edit</button>
+              </div>
+            </form>
+          </article>
+
+          <article class="dash-panel-card">
+            <div class="dash-panel-head">
+              <div>
+                <h3>Your Subjects</h3>
+                <p class="dash-panel-sub">Subjects stored in Cloud Firestore</p>
+              </div>
+              <span id="subjects-count-pill" class="zero-pill">0 Subjects</span>
+            </div>
+            <div id="subjects-list" class="subjects-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: STUDY GOALS ==================== -->
+      <section id="view-goals" class="dash-content dash-view hidden" aria-label="Study Goals">
+        <section class="two-col-goals-summary">
+          <article class="dash-panel-card">
+            <div class="dash-panel-head">
+              <div>
+                <h3>Daily Study Goal Progress</h3>
+                <p class="dash-panel-sub">Completion of today's &amp; daily goals</p>
+              </div>
+              <span id="goals-daily-pct" class="zero-pill">0%</span>
+            </div>
+            <div class="zero-bar-track">
+              <div id="goals-daily-bar" class="zero-bar-fill" style="width: 0%; background: #10B981;"></div>
+            </div>
+          </article>
+          <article class="dash-panel-card">
+            <div class="dash-panel-head">
+              <div>
+                <h3>Weekly &amp; Topic Goal Progress</h3>
+                <p class="dash-panel-sub">Weekly study targets &amp; topic milestones</p>
+              </div>
+              <span id="goals-weekly-pct" class="zero-pill">0%</span>
+            </div>
+            <div class="zero-bar-track">
+              <div id="goals-weekly-bar" class="zero-bar-fill" style="width: 0%;"></div>
+            </div>
+          </article>
+        </section>
+
+        <div class="module-split-grid">
+          <article class="dash-panel-card">
+            <div class="dash-panel-head">
+              <div>
+                <h3>Create Smart Study Goal</h3>
+                <p class="dash-panel-sub">Set daily goals, weekly goals, or topic completion targets</p>
+              </div>
+            </div>
+            <form id="goal-form" class="dash-form">
+              <div class="field-group">
+                <label for="goal-title-input">Goal / Topic Target Title</label>
+                <input id="goal-title-input" type="text" placeholder="e.g. Master Differential Equations" required />
+              </div>
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="goal-type-select">Goal Type</label>
+                  <select id="goal-type-select">
+                    <option value="Daily">Daily Study Goal</option>
+                    <option value="Weekly" selected>Weekly Study Goal</option>
+                    <option value="Topic Target">Topic Completion Target</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="goal-subject-select">Subject (optional)</label>
+                  <select id="goal-subject-select">
+                    <option value="">General Study</option>
+                  </select>
+                </div>
+              </div>
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="goal-target-hours">Target Study Hours</label>
+                  <input id="goal-target-hours" type="number" min="0.5" max="100" step="0.5" value="2" required />
+                </div>
+                <div class="field-group">
+                  <label for="goal-deadline-input">Target Deadline</label>
+                  <input id="goal-deadline-input" type="date" />
+                </div>
+              </div>
+              <button class="purple-cta-btn" type="submit">+ Add Study Goal</button>
+            </form>
+          </article>
+
+          <article class="dash-panel-card">
+            <div class="dash-panel-head">
+              <div>
+                <h3>Active &amp; Completed Goals</h3>
+                <p class="dash-panel-sub">Log study hours or mark goals achieved</p>
+              </div>
+              <span id="goals-count-pill" class="zero-pill">0 Goals</span>
+            </div>
+            <div id="goals-list" class="goals-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 5: AUTOMATIC TASK REMINDERS ==================== -->
+      <section id="view-reminders" class="dash-content dash-view hidden" aria-label="Task Reminders">
+        <div class="module-split-grid">
+          <article class="dash-panel-card">
+            <div class="dash-panel-head">
+              <div>
+                <h3>Automatic Task Reminders</h3>
+                <p class="dash-panel-sub">Auto-reminders for study sessions, overdue alerts &amp; custom reminders</p>
+              </div>
+              <button id="enable-browser-notif-btn" class="mini-outline-btn" type="button">Enable Browser Alerts</button>
+            </div>
+            <p id="sw-status-note" class="ai-realism-note">
+              Service Worker notifications require http://localhost or https://. Notifications fire while this app tab is active; closed-tab background push requires a server push backend.
+            </p>
+            <form id="reminder-form" class="dash-form">
+              <div class="field-group">
+                <label for="reminder-title-input">Reminder Title</label>
+                <input id="reminder-title-input" type="text" placeholder="e.g. Revise Biology Flashcards" required />
+              </div>
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="reminder-day-select">Repeat Day</label>
+                  <select id="reminder-day-select">
+                    <option value="Every Day" selected>Every Day</option>
+                    <option value="Monday">Monday</option>
+                    <option value="Tuesday">Tuesday</option>
+                    <option value="Wednesday">Wednesday</option>
+                    <option value="Thursday">Thursday</option>
+                    <option value="Friday">Friday</option>
+                    <option value="Saturday">Saturday</option>
+                    <option value="Sunday">Sunday</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="reminder-time-input">Reminder Time</label>
+                  <input id="reminder-time-input" type="time" value="18:00" required />
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="reminder-notes-input">Note (optional)</label>
+                <input id="reminder-notes-input" type="text" placeholder="e.g. Focus on diagrams &amp; formulas" />
+              </div>
+              <button class="purple-cta-btn" type="submit">+ Save Reminder</button>
+            </form>
+          </article>
+
+          <div class="reminders-right-stack">
+            <article class="dash-panel-card">
+              <div class="dash-panel-head">
+                <div>
+                  <h3>Pending &amp; Overdue (Missed) Tasks</h3>
+                  <p class="dash-panel-sub">Mark today's pending or missed sessions as completed</p>
+                </div>
+                <span id="overdue-count-pill" class="zero-pill">0 Overdue</span>
+              </div>
+              <div id="pending-overdue-list" class="reminders-list"></div>
+            </article>
+
+            <article class="dash-panel-card">
+              <div class="dash-panel-head">
+                <div>
+                  <h3>Scheduled Reminders</h3>
+                  <p class="dash-panel-sub">Includes auto-synced study session reminders &amp; custom reminders</p>
+                </div>
+                <span id="reminders-count-pill" class="zero-pill">0 Reminders</span>
+              </div>
+              <div id="reminders-list" class="reminders-list"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 6: STUDY PROGRESS ANALYTICS ==================== -->
+      <section id="view-progress" class="dash-content dash-view hidden" aria-label="Study Progress Analytics">
+        <section class="dash-stats-grid">
+          <article class="dash-stat-card pastel-lavender">
+            <span class="dash-stat-label">Completed Sessions</span>
+            <strong id="analytics-completed-sessions" class="dash-stat-value">0 / 0</strong>
+            <span class="dash-stat-note">Timetable completion ratio</span>
+          </article>
+          <article class="dash-stat-card pastel-mint">
+            <span class="dash-stat-label">Goals Achieved</span>
+            <strong id="analytics-goals-done" class="dash-stat-value">0 / 0</strong>
+            <span class="dash-stat-note">Completed study goals</span>
+          </article>
+          <article class="dash-stat-card pastel-peach">
+            <span class="dash-stat-label">Planned Weekly Load</span>
+            <strong id="analytics-planned-hours" class="dash-stat-value">0 Hours</strong>
+            <span class="dash-stat-note">Scheduled study hours</span>
+          </article>
+          <article class="dash-stat-card pastel-sky">
+            <span class="dash-stat-label">Quiz Average Score</span>
+            <strong id="analytics-quiz-avg" class="dash-stat-value">0%</strong>
+            <span class="dash-stat-note">Across completed topic quizzes</span>
+          </article>
+        </section>
+
+        <section class="dash-lower-grid">
+          <article class="dash-panel-card">
+            <div class="dash-panel-head">
+              <div>
+                <h3>Weekly Study Hours Breakdown</h3>
+                <p class="dash-panel-sub">Completed hours by day of week</p>
+              </div>
+            </div>
+            <div id="analytics-weekly-chart" class="analytics-weekly-chart"></div>
+          </article>
+
+          <article class="dash-panel-card">
+            <div class="dash-panel-head">
+              <div>
+                <h3>Subject Progress Breakdown</h3>
+                <p class="dash-panel-sub">Completed hours against weekly subject targets</p>
+              </div>
+            </div>
+            <div id="analytics-subject-bars" class="analytics-subject-bars"></div>
+          </article>
+        </section>
+
+        <section class="dash-lower-grid">
+          <article class="dash-panel-card">
+            <div class="dash-panel-head">
+              <div>
+                <h3>Topic Quiz History</h3>
+                <p class="dash-panel-sub">Saved results from completed study session quizzes</p>
+              </div>
+              <span id="quiz-history-pill" class="zero-pill">0 Quizzes</span>
+            </div>
+            <div id="quiz-history-list" class="subjects-list"></div>
+          </article>
+
+          <article class="dash-panel-card">
+            <div class="dash-panel-head">
+              <div>
+                <h3>Identified Weak Topics</h3>
+                <p class="dash-panel-sub">Topics scoring under 70% — retake quiz after revising</p>
+              </div>
+            </div>
+            <div id="weak-topics-list" class="subjects-list"></div>
+          </article>
+        </section>
+      </section>
+
+      <!-- ==================== VIEW 7: STUDENT PROFILE ==================== -->
+      <section id="view-profile" class="dash-content dash-view hidden" aria-label="Student Profile">
+        <div class="module-split-grid">
+          <article class="dash-panel-card">
+            <div class="dash-panel-head">
+              <div>
+                <h3>Student Academic Profile</h3>
+                <p class="dash-panel-sub">Used by the AI Timetable Planner &amp; Daily Target tracking</p>
+              </div>
+            </div>
+            <form id="profile-form" class="dash-form">
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="profile-name-input">Full Name</label>
+                  <input id="profile-name-input" type="text" placeholder="Your full name" required />
+                </div>
+                <div class="field-group">
+                  <label for="profile-email-input">Account Email (Read-only)</label>
+                  <input id="profile-email-input" type="email" readonly />
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="profile-institution-input">School / College</label>
+                  <input id="profile-institution-input" type="text" placeholder="e.g. ABC Institute of Technology" />
+                </div>
+                <div class="field-group">
+                  <label for="profile-course-input">Course / Stream</label>
+                  <input id="profile-course-input" type="text" placeholder="e.g. B.Tech Computer Science" />
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="profile-semester-input">Semester / Year</label>
+                  <input id="profile-semester-input" type="text" placeholder="e.g. Semester 4" />
+                </div>
+                <div class="field-group">
+                  <label for="profile-daily-target">Daily Study Target (Hours)</label>
+                  <input id="profile-daily-target" type="number" min="0.5" max="16" step="0.5" value="4" required />
+                </div>
+              </div>
+
+              <div class="three-col">
+                <div class="field-group">
+                  <label for="profile-start-time">Preferred Start</label>
+                  <input id="profile-start-time" type="time" value="08:00" required />
+                </div>
+                <div class="field-group">
+                  <label for="profile-end-time">Preferred End</label>
+                  <input id="profile-end-time" type="time" value="21:00" required />
+                </div>
+                <div class="field-group">
+                  <label for="profile-break-mins">Break (Mins)</label>
+                  <input id="profile-break-mins" type="number" min="0" max="120" step="1" value="5" required />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="profile-gemini-key">Optional Gemini API Key (for Live AI Quizzes)</label>
+                <input id="profile-gemini-key" type="password" placeholder="Leave blank to use Built-in Topic Question Bank" autocomplete="off" />
+              </div>
+
+              <button id="profile-save-btn" class="purple-cta-btn" type="submit">Save Profile to Firestore</button>
+            </form>
+          </article>
+
+          <article class="dash-panel-card">
+            <div class="dash-panel-head">
+              <div>
+                <h3>Profile Photo &amp; Account Status</h3>
+                <p class="dash-panel-sub">Update photo from Camera or Gallery</p>
+              </div>
+            </div>
+            <div class="profile-summary-box">
+              <div class="profile-photo-showcase">
+                <div class="photo-preview-wrap">
+                  <span id="profile-card-initials" class="modal-avatar-initials">ST</span>
+                  <img id="profile-card-img" class="avatar-photo hidden" alt="Student profile photo" />
+                </div>
+                <button id="profile-change-photo-btn" class="purple-cta-btn compact" type="button">Change Photo (Camera / Gallery)</button>
+              </div>
+              <ul class="profile-meta-list">
+                <li><span>Authentication</span><strong id="profile-provider-badge">Firebase Auth</strong></li>
+                <li><span>Email Status</span><strong class="status-ok">Verified</strong></li>
+                <li><span>Database</span><strong>Cloud Firestore Connected</strong></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ==================== PROFILE PHOTO PICKER & CAMERA MODAL ==================== -->
+  <div id="photo-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="photo-modal-title">
+    <div class="photo-modal-card">
+      <div class="picker-top">
+        <div class="picker-brand">
+          <span>Profile Photo</span>
+        </div>
+        <button id="close-photo-modal" class="icon-close-btn" type="button" aria-label="Close profile photo options">✕</button>
+      </div>
+      <h3 id="photo-modal-title">Set Your Profile Image</h3>
+      <p class="picker-sub">Take a photo using your camera or select an image from your gallery.</p>
+
+      <div id="photo-preview-wrap" class="photo-preview-wrap">
+        <span id="modal-avatar-initials" class="modal-avatar-initials">ST</span>
+        <img id="modal-avatar-img" class="avatar-photo hidden" alt="Current profile preview" />
+      </div>
+
+      <div id="camera-stage" class="camera-stage hidden">
+        <video id="camera-video" class="camera-video" autoplay playsinline muted></video>
+        <div class="camera-controls">
+          <button id="capture-photo-btn" class="purple-cta-btn compact" type="button">Capture Photo</button>
+          <button id="cancel-camera-btn" class="mini-outline-btn" type="button">Cancel Camera</button>
+        </div>
+      </div>
+
+      <div id="photo-source-actions" class="photo-source-actions">
+        <button id="use-camera-btn" class="photo-option-btn" type="button">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+            <circle cx="12" cy="13" r="4" />
+          </svg>
+          <span>Use Camera</span>
+        </button>
+
+        <button id="choose-gallery-btn" class="photo-option-btn" type="button">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <polyline points="21 15 16 10 5 21" />
+          </svg>
+          <span>Select from Gallery</span>
+        </button>
+
+        <button id="remove-photo-btn" class="remove-photo-btn hidden" type="button">
+          Remove Current Photo
+        </button>
+      </div>
+
+      <input id="camera-file-input" class="hidden" type="file" accept="image/*" capture="user" />
+      <input id="gallery-file-input" class="hidden" type="file" accept="image/*" />
+    </div>
+  </div>
+
+  <!-- ==================== TOPIC-BASED QUIZ MODAL ==================== -->
+  <div id="quiz-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title">
+    <div class="quiz-modal-card">
+      <div class="picker-top">
+        <div class="picker-brand">
+          <span id="quiz-source-badge" class="item-tag">Topic-Matched Fallback Question Bank</span>
+        </div>
+        <button id="close-quiz-modal" class="icon-close-btn" type="button" aria-label="Close quiz">✕</button>
+      </div>
+
+      <h3 id="quiz-modal-title">Topic Quiz</h3>
+      <p id="quiz-topic-sub" class="picker-sub">Subject • Topic</p>
+
+      <!-- Active Question View -->
+      <div id="quiz-active-view" class="quiz-active-view">
+        <div class="quiz-progress-row">
+          <span id="quiz-progress-label">Question 1 of 5</span>
+          <span id="quiz-running-score">Score: 0</span>
+        </div>
+        <div class="zero-bar-track">
+          <div id="quiz-progress-bar" class="zero-bar-fill" style="width: 20%;"></div>
+        </div>
+
+        <h4 id="quiz-question-text" class="quiz-question-text">Loading question...</h4>
+        <div id="quiz-options-wrap" class="quiz-options-wrap"></div>
+
+        <div id="quiz-feedback-box" class="quiz-feedback-box hidden"></div>
+
+        <div class="quiz-footer-actions">
+          <button id="quiz-next-btn" class="purple-cta-btn hidden" type="button">Next Question</button>
+        </div>
+      </div>
+
+      <!-- Final Results View -->
+      <div id="quiz-results-view" class="quiz-results-view hidden">
+        <div class="quiz-score-circle">
+          <strong id="quiz-final-pct">0%</strong>
+          <span id="quiz-final-ratio">0 / 5</span>
+        </div>
+        <h4 id="quiz-result-heading">Quiz Complete!</h4>
+        <p id="quiz-result-message" class="picker-sub"></p>
+        <div class="welcome-white-actions">
+          <button id="quiz-retake-btn" class="mini-outline-btn lg" type="button">Retake Quiz</button>
+          <button id="quiz-done-btn" class="purple-cta-btn compact" type="button">Done &amp; Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LOGOUT CONFIRMATION MODAL ==================== -->
+  <div id="logout-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="logout-modal-title">
+    <div class="confirm-card">
+      <div class="confirm-icon">🔒</div>
+      <h3 id="logout-modal-title">Logout &amp; Lock Session?</h3>
+      <p>
+        Your timetable is saved safely for <strong id="logout-user-email">your account</strong>. Logging out ends your active session until you sign in again.
+      </p>
+      <div class="confirm-actions">
+        <button id="cancel-logout-btn" class="mini-outline-btn lg" type="button">Stay Signed In</button>
+        <button id="confirm-logout-btn" class="danger-warm-btn" type="button">Confirm Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

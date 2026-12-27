@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(userId) {
+      return request.auth != null
+        && request.auth.uid == userId
+        && (
+          request.auth.token.firebase.sign_in_provider != 'password'
+          || request.auth.token.email_verified == true
+        );
+    }
+
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      match /subjects/{subjectId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /academicCalendar/{entryId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /personalTimetable/{itemId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /timetable/{slotId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /goals/{goalId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /reminders/{reminderId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /studyLogs/{logId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /quizResults/{quizId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+  }
+}
