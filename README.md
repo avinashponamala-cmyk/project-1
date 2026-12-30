@@ -20,7 +20,7 @@ Features
 
 Developer
 
-Avinash Ponamala
+Avinash Ponamala and Naga Chaitanya 
 
 Project Repository
 
